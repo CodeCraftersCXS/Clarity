@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clarity — Escale sua produtividade além de qualquer limite</title>
+
+  <!-- Fonte Inter via Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            clarity: {
+              bg: '#090712',
+              surface: '#100d1f',
+              card: '#151129',
+              purple: '#6d4aff',
+              purpleBright: '#8b6bff',
+              violetGlow: '#a855f7',
+              cyanSoft: '#7dd3fc',
+              pinkSoft: '#f472b6',
+            }
+          },
+          boxShadow: {
+            clarityBtn: '0 0 28px -4px rgba(109, 74, 255, 0.65), inset 0 1px 0 rgba(255,255,255,0.2)',
+            clarityPanel: '0 28px 70px -18px rgba(4, 2, 12, 0.85)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: #090712;
+      color: #f8fafc;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Fundo dark mode tech com grade sutil no topo e atmosfera roxa profunda */
+    .clarity-hero-bg {
+      background-color: #090712;
+      background-image:
+        radial-gradient(ellipse 75% 55% at 85% 82%, rgba(109, 74, 255, 0.24), transparent 68%),
+        radial-gradient(ellipse 55% 45% at 15% 15%, rgba(124, 58, 237, 0.14), transparent 65%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+      mask-image: linear-gradient(to bottom, #000 0%, #000 78%, rgba(0,0,0,0.6) 100%);
+    }
+
+    /* Esfera gradiente violeta / ciano / rosa com profundidade 3D */
+    .ai-orb-gradient {
+      background:
+        radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.92) 0%, rgba(196, 224, 255, 0.78) 18%, rgba(125, 211, 252, 0.55) 36%, rgba(244, 114, 182, 0.45) 60%, rgba(109, 74, 255, 0.82) 84%, rgba(26, 16, 56, 0.96) 100%);
+      box-shadow:
+        0 0 60px rgba(139, 107, 255, 0.45),
+        0 0 110px rgba(125, 211, 252, 0.18),
+        inset -16px -18px 34px rgba(18, 9, 44, 0.65),
+        inset 10px 10px 24px rgba(255, 255, 255, 0.45);
+    }
+
+    /* Anéis concêntricos iluminados */
+    .concentric-ring {
+      border-radius: 9999px;
+      border: 1px solid rgba(167, 139, 250, 0.24);
+      box-shadow:
+        inset 0 0 24px rgba(124, 58, 237, 0.14),
+        0 0 24px rgba(109, 74, 255, 0.1);
+      pointer-events: none;
+    }
+
+    @keyframes pulseRing {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.72;
+      }
+      50% {
+        transform: scale(1.022);
+        opacity: 1;
+      }
+    }
+
+    .ring-pulse-1 { animation: pulseRing 6.5s ease-in-out infinite; }
+    .ring-pulse-2 { animation: pulseRing 7.5s ease-in-out 0.6s infinite; }
+    .ring-pulse-3 { animation: pulseRing 8.5s ease-in-out 1.2s infinite; }
+    .ring-pulse-4 { animation: pulseRing 9.5s ease-in-out 1.8s infinite; }
+
+    @keyframes floatParticle {
+      0%, 100% {
+        transform: translateY(0px) translateX(0px);
+        opacity: 0.45;
+      }
+      50% {
+        transform: translateY(-10px) translateX(6px);
+        opacity: 0.95;
+      }
+    }
+
+    .particle-float {
+      animation: floatParticle 5.5s ease-in-out infinite;
+    }
+
+    /* Animação de entrada ao rolar com IntersectionObserver */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Animação de modal */
+    @keyframes modalEnter {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .modal-panel-anim {
+      animation: modalEnter 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Respeito estrito a prefers-reduced-motion */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .ring-pulse-1,
+      .ring-pulse-2,
+      .ring-pulse-3,
+      .ring-pulse-4,
+      .particle-float,
+      .modal-panel-anim {
+        animation: none !important;
+      }
+      .reveal-on-scroll {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      * {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-clarity-bg text-slate-100 antialiased selection:bg-clarity-purple selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- BARRA DE NAVEGAÇÃO                                                    -->
+  <!-- ===================================================================== -->
+  <header id="clarityHeader" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-clarity-bg/75 backdrop-blur-md border-b border-white/[0.06]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-4">
+      <!-- Logo Clarity -->
+      <a href="#topo" class="inline-flex items-center gap-2.5 group focus:outline-none">
+        <span class="w-7 h-7 rounded-md bg-gradient-to-br from-white/15 to-clarity-purple/30 border border-white/20 flex items-center justify-center transition-transform duration-200 group-hover:scale-105">
+          <!-- Ícone geométrico de grade/nó da Clarity -->
+          <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+            <rect x="4" y="4" width="6" height="6" rx="1.2" />
+            <rect x="14" y="4" width="6" height="6" rx="1.2" />
+            <rect x="4" y="14" width="6" height="6" rx="1.2" />
+            <circle cx="17" cy="17" r="3" />
+          </svg>
+        </span>
+        <span class="text-base sm:text-[17px] font-bold tracking-tight text-white">Clarity</span>
+      </a>
+
+      <!-- Links de Navegação (Desktop) -->
+      <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-7 lg:gap-8 text-[13px] font-medium text-slate-300">
+        <a href="#recursos" class="hover:text-white transition-colors py-2">Recursos</a>
+        <a href="#precos" class="hover:text-white transition-colors py-2">Preços</a>
+        <a href="#documentacao" class="hover:text-white transition-colors py-2">Documentação</a>
+        <a href="#sobre" class="hover:text-white transition-colors py-2">Sobre</a>
+      </nav>
+
+      <!-- Ações Direita: CTA Começar + Botão Menu Mobile -->
+      <div class="flex items-center gap-2.5">
+        <button
+          type="button"
+          onclick="openQuickStartModal()"
+          class="min-h-[38px] sm:min-h-[40px] px-4 py-2 rounded-md text-xs sm:text-[13px] font-semibold text-white bg-gradient-to-b from-[#6d4aff] to-[#4c2fe0] hover:from-[#7c5cff] hover:to-[#5839f0] border border-white/20 shadow-clarityBtn transition-all duration-200 active:scale-[0.98]"
+        >
+          Começar
+        </button>
+
+        <button
+          id="mobileMenuToggle"
+          type="button"
+          aria-label="Abrir ou fechar menu"
+          aria-expanded="false"
+          aria-controls="mobileNavDrawer"
+          class="md:hidden min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg text-slate-200 hover:text-white hover:bg-white/10 transition-colors"
+        >
+          <svg id="hamburgerIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="closeMenuIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile Responsivo -->
+    <div id="mobileNavDrawer" class="hidden md:hidden bg-clarity-surface/95 backdrop-blur-xl border-b border-white/10 px-4 pt-2 pb-5">
+      <div class="max-w-7xl mx-auto flex flex-col space-y-1 text-sm font-medium">
+        <a href="#recursos" class="mobile-nav-link min-h-[44px] flex items-center px-3 rounded-lg text-slate-200 hover:text-white hover:bg-white/5 transition-colors">Recursos</a>
+        <a href="#precos" class="mobile-nav-link min-h-[44px] flex items-center px-3 rounded-lg text-slate-200 hover:text-white hover:bg-white/5 transition-colors">Preços</a>
+        <a href="#documentacao" class="mobile-nav-link min-h-[44px] flex items-center px-3 rounded-lg text-slate-200 hover:text-white hover:bg-white/5 transition-colors">Documentação</a>
+        <a href="#sobre" class="mobile-nav-link min-h-[44px] flex items-center px-3 rounded-lg text-slate-200 hover:text-white hover:bg-white/5 transition-colors">Sobre</a>
+        <div class="pt-3 grid grid-cols-2 gap-2.5">
+          <button
+            type="button"
+            onclick="closeMobileMenu(); openQuickStartModal();"
+            class="min-h-[44px] rounded-lg text-xs font-semibold text-white bg-gradient-to-b from-[#6d4aff] to-[#4c2fe0] border border-white/20 px-3 py-2.5"
+          >
+            Começar
+          </button>
+          <button
+            type="button"
+            onclick="closeMobileMenu(); openDemoModal();"
+            class="min-h-[44px] rounded-lg text-xs font-semibold text-slate-200 bg-white/5 hover:bg-white/10 border border-white/15 px-3 py-2.5"
+          >
+            Solicitar demonstração
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- SEÇÃO PRINCIPAL (HERO)                                                -->
+  <!-- ===================================================================== -->
+  <section id="topo" class="clarity-hero-bg relative min-h-[88vh] lg:min-h-[760px] pt-24 sm:pt-28 pb-16 lg:pb-20 overflow-hidden flex items-center">
+    <!-- Partículas sutis decorativas -->
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+      <span class="particle-float absolute top-[24%] left-[44%] w-1.5 h-1.5 rounded-full bg-purple-300/60"></span>
+      <span class="particle-float absolute top-[38%] left-[56%] w-1 h-1 rounded-full bg-cyan-200/70" style="animation-delay: 1.4s;"></span>
+      <span class="particle-float absolute top-[19%] right-[24%] w-1.5 h-1.5 rounded-full bg-fuchsia-300/60" style="animation-delay: 2.3s;"></span>
+      <span class="particle-float absolute bottom-[34%] left-[48%] w-1 h-1 rounded-full bg-violet-200/70" style="animation-delay: 0.9s;"></span>
+    </div>
+
+    <div class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
+
+        <!-- Coluna Esquerda: Título, Subtítulo, Integrações e CTAs -->
+        <div class="lg:col-span-7 max-w-2xl">
+          <h1 class="text-4xl sm:text-5xl lg:text-[56px] font-bold tracking-[-0.025em] leading-[1.09] text-white mb-5">
+            Escale sua produtividade<br class="hidden sm:inline" />
+            além de qualquer limite.
+          </h1>
+
+          <p class="text-sm sm:text-[15px] leading-[1.65] text-slate-300/90 max-w-xl mb-7">
+            Lance mais rápido com tudo o que você precisa pronto para produção: banco PostgreSQL, autenticação, armazenamento de arquivos, funções serverless, atualizações em tempo real, suporte vetorial e código aberto pronto para escala.
+          </p>
+
+          <!-- Faixa de Logos de Integrações -->
+          <div class="mb-8">
+            <div class="flex flex-wrap items-center gap-x-5 sm:gap-x-6 gap-y-2.5 text-xs sm:text-[13px] font-medium text-slate-400">
+              <!-- Loom -->
+              <span class="inline-flex items-center gap-1.5 hover:text-slate-200 transition-colors">
+                <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+                </svg>
+                <span>Loom</span>
+              </span>
+
+              <!-- Calendly -->
+              <span class="inline-flex items-center gap-1.5 hover:text-slate-200 transition-colors">
+                <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="4" width="18" height="18" rx="3" />
+                  <path d="M16 2v4M8 2v4M3 10h18" />
+                </svg>
+                <span>Calendly</span>
+              </span>
+
+              <!-- Zapier -->
+              <span class="inline-flex items-center gap-1.5 hover:text-slate-200 transition-colors">
+                <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                </svg>
+                <span>Zapier</span>
+              </span>
+
+              <!-- OpenAI -->
+              <span class="inline-flex items-center gap-1.5 hover:text-slate-200 transition-colors">
+                <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="8" />
+                  <path d="M12 4v16M4.93 8l14.14 8M19.07 8L4.93 16" />
+                </svg>
+                <span>OpenAI</span>
+              </span>
+
+              <!-- Notion -->
+              <span class="inline-flex items-center gap-1.5 hover:text-slate-200 transition-colors">
+                <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="4" y="4" width="16" height="16" rx="2.5" />
+                  <path d="M8 16V8l8 8V8" />
+                </svg>
+                <span>Notion</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Botões de Ação Principais -->
+          <div class="flex flex-wrap items-center gap-4 sm:gap-5">
+            <button
+              type="button"
+              onclick="openQuickStartModal()"
+              class="min-h-[44px] px-6 py-2.5 rounded-md text-xs sm:text-sm font-semibold text-white bg-gradient-to-b from-[#6d4aff] to-[#4c2fe0] hover:from-[#7c5cff] hover:to-[#5839f0] border border-white/20 shadow-clarityBtn transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0"
+            >
+              Começar
+            </button>
+
+            <button
+              type="button"
+              onclick="openDemoModal()"
+              class="min-h-[44px] px-3 py-2.5 rounded-md text-xs sm:text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-colors inline-flex items-center gap-1.5"
+            >
+              <span>Solicitar demonstração</span>
+              <span aria-hidden="true" class="text-slate-400">&rarr;</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Coluna Direita: Arte Geométrica com Anéis Concêntricos e Esfera "AI Powered" -->
+        <div class="lg:col-span-5 relative flex items-center justify-center lg:justify-end min-h-[340px] sm:min-h-[410px] lg:min-h-[460px] select-none">
+          <div
+            id="aiOrbStage"
+            role="button"
+            tabindex="0"
+            aria-label="Esfera interativa AI Powered. Mova o mouse ou toque para interagir."
+            class="relative w-[310px] h-[310px] sm:w-[390px] sm:h-[390px] lg:w-[450px] lg:h-[450px] flex items-center justify-center cursor-pointer focus:outline-none"
+          >
+            <!-- Anéis concêntricos iluminados -->
+            <div class="concentric-ring ring-pulse-4 absolute w-[100%] h-[100%] border-purple-400/15"></div>
+            <div class="concentric-ring ring-pulse-3 absolute w-[82%] h-[82%] border-purple-400/20"></div>
+            <div class="concentric-ring ring-pulse-2 absolute w-[64%] h-[64%] border-purple-300/25"></div>
+            <div class="concentric-ring ring-pulse-1 absolute w-[48%] h-[48%] border-purple-300/35"></div>
+
+            <!-- Halo suave atrás da esfera -->
+            <div
+              id="orbAmbientGlow"
+              class="absolute w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-gradient-to-tr from-clarity-purple/50 via-cyan-300/25 to-pink-400/35 blur-2xl transition-transform duration-300 pointer-events-none"
+            ></div>
+
+            <!-- Esfera interativa "AI Powered" -->
+            <div
+              id="aiPoweredOrb"
+              class="ai-orb-gradient relative z-10 w-36 h-36 sm:w-44 sm:h-44 lg:w-48 lg:h-48 rounded-full flex flex-col items-center justify-center text-center p-4 transition-transform duration-200 ease-out will-change-transform"
+            >
+              <!-- Brilho especular superior -->
+              <span class="pointer-events-none absolute top-3 left-6 w-14 h-6 rounded-full bg-white/40 blur-md -rotate-20"></span>
+              <span class="relative z-10 text-xs sm:text-sm font-semibold tracking-tight text-white drop-shadow-[0_2px_10px_rgba(9,7,18,0.85)]">
+                AI Powered
+              </span>
+              <span id="orbStatusHint" class="relative z-10 mt-1 text-[10px] font-medium text-white/80 tracking-wide">
+                pgvector &bull; tempo real
+              </span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SEÇÃO COMPLEMENTAR 1: ARQUITETURA DOS RECURSOS (ABAS E CARDS)         -->
+  <!-- ===================================================================== -->
+  <section id="recursos" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-clarity-surface border-t border-white/[0.06]">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal-on-scroll">
+        <div class="max-w-2xl">
+          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-clarity-purpleBright mb-2">
+            ARQUITETURA UNIFICADA
+          </p>
+          <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-white mb-3">
+            Tudo que sua aplicação precisa em um só núcleo PostgreSQL
+          </h2>
+          <p class="text-sm sm:text-base text-slate-300/85">
+            Elimine colagens frágeis entre serviços. Dados relacionais, busca vetorial para IA, autenticação e eventos em tempo real trabalham juntos.
+          </p>
+        </div>
+
+        <!-- Abas Interativas de Arquitetura -->
+        <div role="tablist" aria-label="Camadas da arquitetura Clarity" class="inline-flex flex-wrap gap-1.5 p-1 rounded-xl bg-clarity-bg border border-white/10 self-start">
+          <button
+            type="button"
+            role="tab"
+            id="tab-dados"
+            aria-selected="true"
+            onclick="switchArchitectureTab('dados')"
+            class="arch-tab-btn min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-clarity-purple text-white transition-all"
+          >
+            Banco &amp; Vetores
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-realtime"
+            aria-selected="false"
+            onclick="switchArchitectureTab('realtime')"
+            class="arch-tab-btn min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition-all"
+          >
+            Auth &amp; Tempo Real
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-edge"
+            aria-selected="false"
+            onclick="switchArchitectureTab('edge')"
+            class="arch-tab-btn min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition-all"
+          >
+            Storage &amp; Serverless
+          </button>
+        </div>
+      </div>
+
+      <!-- Painel Dinâmico da Aba Selecionada -->
+      <div id="architectureTabPanel" class="bg-clarity-card border border-white/10 rounded-2xl p-6 sm:p-8 mb-8 shadow-clarityPanel reveal-on-scroll">
+        <!-- Preenchido via JavaScript -->
+      </div>
+
+      <!-- Grade de 6 Capacidades Centrais -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="bg-clarity-bg/80 border border-white/[0.08] hover:border-clarity-purple/50 rounded-xl p-5 transition-colors reveal-on-scroll">
+          <h3 class="text-base font-semibold text-white mb-1.5">Banco PostgreSQL Dedicado</h3>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Instâncias PostgreSQL isoladas com backups automáticos, branching de schema e latência baixa em múltiplas regiões.
+          </p>
+        </div>
+
+        <div class="bg-clarity-bg/80 border border-white/[0.08] hover:border-clarity-purple/50 rounded-xl p-5 transition-colors reveal-on-scroll">
+          <h3 class="text-base font-semibold text-white mb-1.5">Autenticação &amp; Permissões</h3>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Login por e-mail, OAuth, SSO corporativo e Row Level Security (RLS) nativo diretamente no banco de dados.
+          </p>
+        </div>
+
+        <div class="bg-clarity-bg/80 border border-white/[0.08] hover:border-clarity-purple/50 rounded-xl p-5 transition-colors reveal-on-scroll">
+          <h3 class="text-base font-semibold text-white mb-1.5">Armazenamento de Arquivos</h3>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Buckets escaláveis com CDN global, transformação de imagens e políticas de acesso vinculadas ao usuário.
+          </p>
+        </div>
+
+        <div class="bg-clarity-bg/80 border border-white/[0.08] hover:border-clarity-purple/50 rounded-xl p-5 transition-colors reveal-on-scroll">
+          <h3 class="text-base font-semibold text-white mb-1.5">Funções Serverless</h3>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Execute webhooks, integrações com OpenAI, Zapier ou Calendly e regras de negócio na borda sem gerenciar servidores.
+          </p>
+        </div>
+
+        <div class="bg-clarity-bg/80 border border-white/[0.08] hover:border-clarity-purple/50 rounded-xl p-5 transition-colors reveal-on-scroll">
+          <h3 class="text-base font-semibold text-white mb-1.5">Atualizações em Tempo Real</h3>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Transmita alterações de tabelas, presença de usuários e canais broadcast via WebSockets com baixa latência.
+          </p>
+        </div>
+
+        <div class="bg-clarity-bg/80 border border-white/[0.08] hover:border-clarity-purple/50 rounded-xl p-5 transition-colors reveal-on-scroll">
+          <h3 class="text-base font-semibold text-white mb-1.5">Suporte Vetorial &amp; Open Source</h3>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Índices vetoriais para aplicações de IA e RAG sobre uma base open source transparente, sem aprisionamento proprietário.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SEÇÃO COMPLEMENTAR 2: TRANSPARÊNCIA DE PREÇOS                        -->
+  <!-- ===================================================================== -->
+  <section id="precos" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-clarity-bg border-t border-white/[0.06]">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12 reveal-on-scroll">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-clarity-purpleBright mb-2">
+            PREÇOS PREVISÍVEIS
+          </p>
+          <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-white">
+            Planos claros para crescer com confiança
+          </h2>
+        </div>
+
+        <!-- Alternador Mensal / Anual -->
+        <div class="inline-flex items-center gap-2 p-1 rounded-xl bg-clarity-card border border-white/10 self-start">
+          <button
+            type="button"
+            id="billingMonthlyBtn"
+            onclick="setBillingCycle('monthly')"
+            class="min-h-[36px] px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-clarity-purple text-white transition-colors"
+          >
+            Mensal
+          </button>
+          <button
+            type="button"
+            id="billingAnnualBtn"
+            onclick="setBillingCycle('annual')"
+            class="min-h-[36px] px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition-colors"
+          >
+            Anual (-20%)
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Plano Starter -->
+        <div class="bg-clarity-card/70 border border-white/10 rounded-2xl p-6 sm:p-7 flex flex-col justify-between reveal-on-scroll">
+          <div>
+            <h3 class="text-lg font-bold text-white">Starter</h3>
+            <p class="text-xs text-slate-400 mt-1 mb-5">Ideal para protótipos, MVPs e projetos open source.</p>
+            <div class="flex items-baseline gap-1.5 mb-6">
+              <span class="text-3xl font-extrabold text-white">R$ 0</span>
+              <span class="text-xs text-slate-400">/ mês</span>
+            </div>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-300 mb-8">
+              <li>&bull; Banco PostgreSQL compartilhado (500 MB)</li>
+              <li>&bull; Autenticação até 10.000 usuários ativos</li>
+              <li>&bull; 1 GB de Storage e funções serverless</li>
+              <li>&bull; Suporte vetorial para testes de IA</li>
+            </ul>
+          </div>
+          <button
+            type="button"
+            onclick="openQuickStartModal('Starter (Gratuito)')"
+            class="w-full min-h-[42px] rounded-lg text-xs sm:text-sm font-semibold text-white bg-white/10 hover:bg-white/15 border border-white/15 py-2.5 transition-colors"
+          >
+            Começar Gratuitamente
+          </button>
+        </div>
+
+        <!-- Plano Pro (Destaque) -->
+        <div class="bg-clarity-card border border-clarity-purple/60 rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-clarityBtn relative reveal-on-scroll">
+          <div>
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-clarity-purple/25 text-purple-200 border border-clarity-purple/40 mb-3">
+              Mais escolhido
+            </span>
+            <h3 class="text-lg font-bold text-white">Pro</h3>
+            <p class="text-xs text-slate-300/80 mt-1 mb-5">Para times de produto em produção com alta demanda.</p>
+            <div class="flex items-baseline gap-1.5 mb-6">
+              <span id="proPlanPrice" class="text-3xl font-extrabold text-white">R$ 149</span>
+              <span class="text-xs text-slate-400">/ mês por projeto</span>
+            </div>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-200 mb-8">
+              <li>&bull; PostgreSQL dedicado (8 GB) + backups diários</li>
+              <li>&bull; Tempo real ilimitado e Auth com SSO</li>
+              <li>&bull; 100 GB de Storage + Edge Functions</li>
+              <li>&bull; Índices vetoriais HNSW otimizados para IA</li>
+            </ul>
+          </div>
+          <button
+            type="button"
+            onclick="openQuickStartModal('Pro')"
+            class="w-full min-h-[42px] rounded-lg text-xs sm:text-sm font-semibold text-white bg-gradient-to-b from-[#6d4aff] to-[#4c2fe0] hover:from-[#7c5cff] hover:to-[#5839f0] border border-white/20 shadow-clarityBtn py-2.5 transition-all"
+          >
+            Iniciar com o Pro
+          </button>
+        </div>
+
+        <!-- Plano Scale / Enterprise -->
+        <div class="bg-clarity-card/70 border border-white/10 rounded-2xl p-6 sm:p-7 flex flex-col justify-between reveal-on-scroll">
+          <div>
+            <h3 class="text-lg font-bold text-white">Escala &amp; Enterprise</h3>
+            <p class="text-xs text-slate-400 mt-1 mb-5">Operação multi-região, SLA dedicado e governança avançada.</p>
+            <div class="flex items-baseline gap-1.5 mb-6">
+              <span id="scalePlanPrice" class="text-3xl font-extrabold text-white">R$ 890</span>
+              <span class="text-xs text-slate-400">/ mês a partir de</span>
+            </div>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-300 mb-8">
+              <li>&bull; Clusters PostgreSQL de alta disponibilidade</li>
+              <li>&bull; Replicação em tempo real e logs de auditoria</li>
+              <li>&bull; Suporte técnico prioritário e arquitetura dedicada</li>
+              <li>&bull; Opções self-hosted open source e nuvem privada</li>
+            </ul>
+          </div>
+          <button
+            type="button"
+            onclick="openDemoModal()"
+            class="w-full min-h-[42px] rounded-lg text-xs sm:text-sm font-semibold text-slate-200 hover:text-white bg-white/5 hover:bg-white/10 border border-white/15 py-2.5 transition-colors"
+          >
+            Solicitar demonstração
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SEÇÃO COMPLEMENTAR 3: DOCUMENTAÇÃO, SOBRE, FAQ E CTA FINAL             -->
+  <!-- ===================================================================== -->
+  <section id="documentacao" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-clarity-surface border-t border-white/[0.06]">
+    <div id="sobre" class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+      <!-- Coluna Esquerda: Sobre & Guia Rápido -->
+      <div class="lg:col-span-5 reveal-on-scroll">
+        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-clarity-purpleBright mb-2">
+          DOCUMENTAÇÃO &amp; SOBRE A CLARITY
+        </p>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-4">
+          Construído para engenheiros e times que valorizam velocidade real
+        </h2>
+        <p class="text-sm text-slate-300/85 leading-relaxed mb-5">
+          A Clarity reúne a confiabilidade do PostgreSQL com recursos modernos de autenticação, armazenamento, funções serverless, tempo real e vetores em uma única experiência unificada e de código aberto.
+        </p>
+
+        <div class="bg-clarity-bg border border-white/10 rounded-xl p-4 text-xs text-slate-300 font-mono overflow-x-auto mb-6">
+          <p class="text-slate-500 mb-1">// Exemplo de consulta vetorial + tempo real</p>
+          <p class="text-purple-300">const { data } = await clarity</p>
+          <p class="text-slate-200 pl-3">.from('documentos').select('id, titulo')</p>
+          <p class="text-cyan-300 pl-3">.matchVector({ embedding, topK: 5 });</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onclick="openQuickStartModal()"
+            class="min-h-[42px] px-5 py-2.5 rounded-md text-xs sm:text-sm font-semibold text-white bg-gradient-to-b from-[#6d4aff] to-[#4c2fe0] border border-white/20 shadow-clarityBtn transition-all"
+          >
+            Começar agora
+          </button>
+          <button
+            type="button"
+            onclick="openDemoModal()"
+            class="min-h-[42px] px-4 py-2.5 rounded-md text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition-colors"
+          >
+            Solicitar demonstração &rarr;
+          </button>
+        </div>
+      </div>
+
+      <!-- Coluna Direita: Perguntas Frequentes (FAQ Interativo) -->
+      <div class="lg:col-span-7 space-y-3 reveal-on-scroll">
+        <h3 class="text-lg font-bold text-white mb-2">Perguntas frequentes</h3>
+
+        <div class="faq-item bg-clarity-bg border border-white/10 rounded-xl overflow-hidden">
+          <button
+            type="button"
+            aria-expanded="true"
+            onclick="toggleFaq(this)"
+            class="w-full min-h-[52px] px-5 py-3.5 text-left flex items-center justify-between gap-4 text-sm font-semibold text-white hover:bg-white/[0.03] transition-colors"
+          >
+            <span>A Clarity é baseada em código aberto e PostgreSQL padrão?</span>
+            <span class="faq-icon text-clarity-purpleBright text-lg leading-none">&minus;</span>
+          </button>
+          <div class="faq-panel px-5 pb-4 text-xs sm:text-sm text-slate-300/85 leading-relaxed">
+            Sim. Todo o núcleo de dados roda sobre PostgreSQL real com extensões como pgvector, permitindo consultas SQL padrão, migrações previsíveis e portabilidade sem bloqueio proprietário.
+          </div>
+        </div>
+
+        <div class="faq-item bg-clarity-bg border border-white/10 rounded-xl overflow-hidden">
+          <button
+            type="button"
+            aria-expanded="false"
+            onclick="toggleFaq(this)"
+            class="w-full min-h-[52px] px-5 py-3.5 text-left flex items-center justify-between gap-4 text-sm font-semibold text-white hover:bg-white/[0.03] transition-colors"
+          >
+            <span>Como funcionam as integrações com Loom, Calendly, Zapier, OpenAI e Notion?</span>
+            <span class="faq-icon text-clarity-purpleBright text-lg leading-none">+</span>
+          </button>
+          <div class="faq-panel hidden px-5 pb-4 text-xs sm:text-sm text-slate-300/85 leading-relaxed">
+            Você pode disparar funções serverless, webhooks e sincronizações em tempo real a partir de eventos do banco ou da interface, conectando fluxos de trabalho, agendamentos, documentos e modelos de IA facilmente.
+          </div>
+        </div>
+
+        <div class="faq-item bg-clarity-bg border border-white/10 rounded-xl overflow-hidden">
+          <button
+            type="button"
+            aria-expanded="false"
+            onclick="toggleFaq(this)"
+            class="w-full min-h-[52px] px-5 py-3.5 text-left flex items-center justify-between gap-4 text-sm font-semibold text-white hover:bg-white/[0.03] transition-colors"
+          >
+            <span>Posso agendar uma demonstração técnica guiada para minha equipe?</span>
+            <span class="faq-icon text-clarity-purpleBright text-lg leading-none">+</span>
+          </button>
+          <div class="faq-panel hidden px-5 pb-4 text-xs sm:text-sm text-slate-300/85 leading-relaxed">
+            Sim. Clique em "Solicitar demonstração" para escolher o foco da sessão (arquitetura PostgreSQL + vetores, autenticação e tempo real, ou migração de escala) e receber o convite.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Rodapé -->
+  <footer class="bg-clarity-bg border-t border-white/[0.08] py-8 px-4 sm:px-6 lg:px-8 text-xs text-slate-400">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2 font-semibold text-white">
+        <span>Clarity</span>
+        <span class="text-slate-600">&bull;</span>
+        <span class="text-slate-400 font-normal">Infraestrutura PostgreSQL, Tempo Real e IA</span>
+      </div>
+      <p>&copy; 2026 Clarity. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAIS INTERATIVOS: DEMONSTRAÇÃO E INÍCIO RÁPIDO                       -->
+  <!-- ===================================================================== -->
+  <div
+    id="clarityModalBackdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="clarityModalTitle"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm overflow-y-auto"
+  >
+    <div
+      id="clarityModalCard"
+      class="modal-panel-anim w-full max-w-lg bg-clarity-card border border-white/15 rounded-2xl p-6 sm:p-7 shadow-clarityPanel relative my-auto"
+    >
+      <button
+        id="closeClarityModalBtn"
+        type="button"
+        aria-label="Fechar janela modal"
+        class="min-w-[38px] min-h-[38px] absolute top-4 right-4 inline-flex items-center justify-center rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
+      >
+        &#10005;
+      </button>
+
+      <div id="clarityModalContent">
+        <!-- Conteúdo dinâmico injetado via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de Feedback Visual -->
+  <div
+    id="clarityToast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 max-w-sm bg-clarity-card text-white border border-clarity-purple/60 px-4 py-3 rounded-xl shadow-clarityPanel text-xs font-medium transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none"
+  ></div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT INTERATIVO E ANIMAÇÕES                                      -->
+  <!-- ===================================================================== -->
+  <script>
+    const ARCHITECTURE_TABS = {
+      dados: {
+        badge: 'PostgreSQL + pgvector',
+        title: 'Dados relacionais e busca vetorial no mesmo motor',
+        description:
+          'Armazene entidades transacionais, histórico de eventos e embeddings vetoriais sem sincronizações externas propensas a falhas. Execute buscas por similaridade combinadas com filtros SQL em milissegundos.',
+        metrics: ['SQL + Vetores Nativos', 'Branches de Banco em Segundos', 'Backups Point-in-Time'],
+      },
+      realtime: {
+        badge: 'Auth + WebSockets',
+        title: 'Autenticação segura e sincronização instantânea na interface',
+        description:
+          'Assine mudanças de linhas, estados de presença e canais broadcast diretamente do cliente com políticas de acesso granulares por usuário e organização.',
+        metrics: ['Row Level Security (RLS)', 'Eventos em Tempo Real < 50ms', 'OAuth, Magic Link & SSO'],
+      },
+      edge: {
+        badge: 'Storage + Serverless',
+        title: 'Arquivos pesados e funções de borda prontas para picos',
+        description:
+          'Faça upload de mídias, documentos e anexos com controle de permissão e processe webhooks, automações e chamadas de IA em funções serverless de inicialização rápida.',
+        metrics: ['CDN Global Integrada', 'Funções Serverless em TypeScript', 'Código Aberto Auditável'],
+      },
+    };
+
+    const prefersReducedMotion = () =>
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function showToast(message) {
+      const toast = document.getElementById('clarityToast');
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      clearTimeout(window._clarityToastTimer);
+      window._clarityToastTimer = setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 3200);
+    }
+
+    // Menu Mobile Responsivo
+    function openMobileMenu() {
+      const drawer = document.getElementById('mobileNavDrawer');
+      const btn = document.getElementById('mobileMenuToggle');
+      const ham = document.getElementById('hamburgerIcon');
+      const cls = document.getElementById('closeMenuIcon');
+      if (!drawer || !btn) return;
+      drawer.classList.remove('hidden');
+      btn.setAttribute('aria-expanded', 'true');
+      ham?.classList.add('hidden');
+      cls?.classList.remove('hidden');
+    }
+
+    function closeMobileMenu() {
+      const drawer = document.getElementById('mobileNavDrawer');
+      const btn = document.getElementById('mobileMenuToggle');
+      const ham = document.getElementById('hamburgerIcon');
+      const cls = document.getElementById('closeMenuIcon');
+      if (!drawer || !btn) return;
+      drawer.classList.add('hidden');
+      btn.setAttribute('aria-expanded', 'false');
+      ham?.classList.remove('hidden');
+      cls?.classList.add('hidden');
+    }
+
+    // Abas de Arquitetura
+    function switchArchitectureTab(key) {
+      const item = ARCHITECTURE_TABS[key] || ARCHITECTURE_TABS.dados;
+      const panel = document.getElementById('architectureTabPanel');
+
+      document.querySelectorAll('.arch-tab-btn').forEach((btn) => {
+        const isActive = btn.id === `tab-${key}`;
+        btn.setAttribute('aria-selected', String(isActive));
+        if (isActive) {
+          btn.className =
+            'arch-tab-btn min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-clarity-purple text-white transition-all';
+        } else {
+          btn.className =
+            'arch-tab-btn min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition-all';
+        }
+      });
+
+      if (panel) {
+        panel.innerHTML = `
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="max-w-2xl">
+              <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-cyan-200/90 bg-white/5 border border-white/10 px-2.5 py-0.5 rounded-full mb-2.5">
+                ${item.badge}
+              </span>
+              <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">${item.title}</h3>
+              <p class="text-xs sm:text-sm text-slate-300/85 leading-relaxed">${item.description}</p>
+            </div>
+            <div class="flex flex-wrap lg:flex-col gap-2 shrink-0">
+              ${item.metrics
+                .map(
+                  (m) => `
+                  <span class="text-xs font-medium text-purple-200 bg-clarity-purple/15 border border-clarity-purple/30 px-3 py-1.5 rounded-lg">
+                    &#10003; ${m}
+                  </span>
+                `
+                )
+                .join('')}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // Alternador Mensal / Anual nos Preços
+    function setBillingCycle(cycle) {
+      const monthlyBtn = document.getElementById('billingMonthlyBtn');
+      const annualBtn = document.getElementById('billingAnnualBtn');
+      const proPrice = document.getElementById('proPlanPrice');
+      const scalePrice = document.getElementById('scalePlanPrice');
+
+      if (cycle === 'annual') {
+        annualBtn.className =
+          'min-h-[36px] px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-clarity-purple text-white transition-colors';
+        monthlyBtn.className =
+          'min-h-[36px] px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition-colors';
+        if (proPrice) proPrice.textContent = 'R$ 119';
+        if (scalePrice) scalePrice.textContent = 'R$ 712';
+      } else {
+        monthlyBtn.className =
+          'min-h-[36px] px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-clarity-purple text-white transition-colors';
+        annualBtn.className =
+          'min-h-[36px] px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition-colors';
+        if (proPrice) proPrice.textContent = 'R$ 149';
+        if (scalePrice) scalePrice.textContent = 'R$ 890';
+      }
+    }
+
+    // FAQ Accordion
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      const panel = item?.querySelector('.faq-panel');
+      const icon = btn.querySelector('.faq-icon');
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+
+      btn.setAttribute('aria-expanded', String(!expanded));
+      if (panel) panel.classList.toggle('hidden', expanded);
+      if (icon) icon.innerHTML = expanded ? '+' : '&minus;';
+    }
+
+    // Modais: Início Rápido e Solicitar Demonstração
+    function openModalWithHtml(html) {
+      const backdrop = document.getElementById('clarityModalBackdrop');
+      const content = document.getElementById('clarityModalContent');
+      if (!backdrop || !content) return;
+      content.innerHTML = html;
+      backdrop.classList.remove('hidden');
+      backdrop.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeClarityModal() {
+      const backdrop = document.getElementById('clarityModalBackdrop');
+      if (!backdrop) return;
+      backdrop.classList.add('hidden');
+      backdrop.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function openQuickStartModal(planName = 'Pro') {
+      openModalWithHtml(`
+        <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-clarity-purpleBright mb-1">
+          INÍCIO RÁPIDO CLARITY
+        </p>
+        <h3 id="clarityModalTitle" class="text-xl sm:text-2xl font-bold text-white mb-2">
+          Crie seu workspace em segundos
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-300/80 mb-5">
+          Provisione banco PostgreSQL, autenticação, tempo real e suporte vetorial com plano selecionado: <strong class="text-white">${planName}</strong>.
+        </p>
+        <form id="quickStartForm" class="space-y-4">
+          <div>
+            <label for="qsWorkspace" class="block text-xs font-medium text-slate-300 mb-1">Nome do projeto ou organização</label>
+            <input id="qsWorkspace" type="text" required placeholder="ex.: acme-ia-producao" class="w-full min-h-[44px] rounded-lg bg-clarity-bg border border-white/15 focus:border-clarity-purple focus:outline-none px-3.5 py-2.5 text-sm text-white" />
+          </div>
+          <div>
+            <label for="qsEmail" class="block text-xs font-medium text-slate-300 mb-1">E-mail de trabalho</label>
+            <input id="qsEmail" type="email" required placeholder="voce@empresa.com.br" class="w-full min-h-[44px] rounded-lg bg-clarity-bg border border-white/15 focus:border-clarity-purple focus:outline-none px-3.5 py-2.5 text-sm text-white" />
+          </div>
+          <div>
+            <label for="qsRegion" class="block text-xs font-medium text-slate-300 mb-1">Região principal</label>
+            <select id="qsRegion" class="w-full min-h-[44px] rounded-lg bg-clarity-bg border border-white/15 focus:border-clarity-purple focus:outline-none px-3.5 py-2.5 text-sm text-white">
+              <option value="sa-east-1">São Paulo (sa-east-1)</option>
+              <option value="us-east-1">América do Norte — Virginia (us-east-1)</option>
+              <option value="eu-central-1">Europa — Frankfurt (eu-central-1)</option>
+            </select>
+          </div>
+          <button type="submit" class="w-full min-h-[44px] rounded-lg text-sm font-semibold text-white bg-gradient-to-b from-[#6d4aff] to-[#4c2fe0] hover:from-[#7c5cff] hover:to-[#5839f0] border border-white/20 shadow-clarityBtn py-2.5 transition-all">
+            Criar Projeto na Clarity
+          </button>
+        </form>
+      `);
+
+      document.getElementById('quickStartForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const proj = document.getElementById('qsWorkspace')?.value.trim() || 'projeto-clarity';
+        closeClarityModal();
+        showToast(`Workspace "${proj}" preparado com PostgreSQL, Auth e Tempo Real!`);
+      });
+    }
+
+    function openDemoModal() {
+      openModalWithHtml(`
+        <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-clarity-purpleBright mb-1">
+          SESSÃO GUIADA COM ESPECIALISTA
+        </p>
+        <h3 id="clarityModalTitle" class="text-xl sm:text-2xl font-bold text-white mb-2">
+          Solicitar demonstração
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-300/80 mb-5">
+          Veja como a Clarity unifica PostgreSQL, funções serverless, atualizações em tempo real e busca vetorial para o seu caso de uso.
+        </p>
+        <form id="demoRequestForm" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="demoName" class="block text-xs font-medium text-slate-300 mb-1">Seu nome</label>
+              <input id="demoName" type="text" required placeholder="Camila Mendes" class="w-full min-h-[44px] rounded-lg bg-clarity-bg border border-white/15 focus:border-clarity-purple focus:outline-none px-3.5 py-2.5 text-sm text-white" />
+            </div>
+            <div>
+              <label for="demoEmail" class="block text-xs font-medium text-slate-300 mb-1">E-mail corporativo</label>
+              <input id="demoEmail" type="email" required placeholder="camila@empresa.com.br" class="w-full min-h-[44px] rounded-lg bg-clarity-bg border border-white/15 focus:border-clarity-purple focus:outline-none px-3.5 py-2.5 text-sm text-white" />
+            </div>
+          </div>
+          <div>
+            <label for="demoFocus" class="block text-xs font-medium text-slate-300 mb-1">Foco principal da demonstração</label>
+            <select id="demoFocus" class="w-full min-h-[44px] rounded-lg bg-clarity-bg border border-white/15 focus:border-clarity-purple focus:outline-none px-3.5 py-2.5 text-sm text-white">
+              <option>IA, Embeddings Vetoriais e RAG com PostgreSQL</option>
+              <option>Aplicações Colaborativas em Tempo Real &amp; Auth</option>
+              <option>Migração Open Source, Storage e Funções Serverless</option>
+            </select>
+          </div>
+          <div>
+            <label for="demoNotes" class="block text-xs font-medium text-slate-300 mb-1">Contexto ou ferramentas atuais (opcional)</label>
+            <textarea id="demoNotes" rows="2" placeholder="Ex.: conectando OpenAI, Notion e webhooks..." class="w-full rounded-lg bg-clarity-bg border border-white/15 focus:border-clarity-purple focus:outline-none px-3.5 py-2.5 text-sm text-white"></textarea>
+          </div>
+          <button type="submit" class="w-full min-h-[44px] rounded-lg text-sm font-semibold text-white bg-gradient-to-b from-[#6d4aff] to-[#4c2fe0] hover:from-[#7c5cff] hover:to-[#5839f0] border border-white/20 shadow-clarityBtn py-2.5 transition-all">
+            Confirmar Solicitação de Demonstração
+          </button>
+        </form>
+      `);
+
+      document.getElementById('demoRequestForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        closeClarityModal();
+        showToast('Solicitação de demonstração recebida! Entraremos em contato em breve.');
+      });
+    }
+
+    // Interatividade da Esfera "AI Powered" (Mouse & Toque)
+    function initInteractiveOrb() {
+      const stage = document.getElementById('aiOrbStage');
+      const orb = document.getElementById('aiPoweredOrb');
+      const glow = document.getElementById('orbAmbientGlow');
+      const hint = document.getElementById('orbStatusHint');
+      if (!stage || !orb) return;
+
+      let pulseCount = 0;
+
+      const applyTilt = (clientX, clientY) => {
+        if (prefersReducedMotion()) return;
+        const rect = stage.getBoundingClientRect();
+        const relX = (clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
+        const relY = (clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
+        const clampedX = Math.max(-1, Math.min(1, relX));
+        const clampedY = Math.max(-1, Math.min(1, relY));
+
+        const moveX = clampedX * 14;
+        const moveY = clampedY * 14;
+        const rotY = clampedX * 12;
+        const rotX = -clampedY * 12;
+
+        orb.style.transform = `translate3d(${moveX}px, ${moveY}px, 0) rotateX(${rotX}deg) rotateY(${rotY}deg) scale(1.03)`;
+        if (glow) {
+          glow.style.transform = `translate3d(${moveX * 1.25}px, ${moveY * 1.25}px, 0) scale(1.08)`;
+        }
+      };
+
+      const resetTilt = () => {
+        orb.style.transform = '';
+        if (glow) glow.style.transform = '';
+      };
+
+      stage.addEventListener('mousemove', (e) => applyTilt(e.clientX, e.clientY), { passive: true });
+      stage.addEventListener('mouseleave', resetTilt);
+
+      stage.addEventListener(
+        'touchmove',
+        (e) => {
+          if (e.touches.length > 0) {
+            applyTilt(e.touches[0].clientX, e.touches[0].clientY);
+          }
+        },
+        { passive: true }
+      );
+      stage.addEventListener('touchend', resetTilt, { passive: true });
+
+      const triggerOrbPulse = () => {
+        pulseCount += 1;
+        const states = [
+          'pgvector • tempo real',
+          'latência < 25ms • ativo',
+          'postgres + IA escalável',
+        ];
+        if (hint) {
+          hint.textContent = states[pulseCount % states.length];
+        }
+        if (!prefersReducedMotion()) {
+          orb.style.transform = 'scale(0.96)';
+          setTimeout(() => {
+            orb.style.transform = 'scale(1.06)';
+            setTimeout(() => {
+              orb.style.transform = '';
+            }, 180);
+          }, 110);
+        }
+        showToast('Motor AI Powered: consultas vetoriais e eventos em tempo real ativos.');
+      };
+
+      stage.addEventListener('click', triggerOrbPulse);
+      stage.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          triggerOrbPulse();
+        }
+      });
+    }
+
+    // Inicialização geral
+    document.addEventListener('DOMContentLoaded', () => {
+      switchArchitectureTab('dados');
+      initInteractiveOrb();
+
+      // Toggle menu mobile
+      document.getElementById('mobileMenuToggle')?.addEventListener('click', () => {
+        const drawer = document.getElementById('mobileNavDrawer');
+        if (drawer?.classList.contains('hidden')) {
+          openMobileMenu();
+        } else {
+          closeMobileMenu();
+        }
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', closeMobileMenu);
+      });
+
+      // Fechar modal ao clicar no botão, fora do card ou pressionar Escape
+      document.getElementById('closeClarityModalBtn')?.addEventListener('click', closeClarityModal);
+      document.getElementById('clarityModalBackdrop')?.addEventListener('click', (e) => {
+        if (e.target.id === 'clarityModalBackdrop') {
+          closeClarityModal();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeClarityModal();
+          closeMobileMenu();
+        }
+      });
+
+      // Ajuste sutil da barra superior na rolagem
+      const header = document.getElementById('clarityHeader');
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!header) return;
+          if (window.scrollY > 24) {
+            header.classList.add('bg-clarity-bg/95', 'shadow-lg');
+            header.classList.remove('bg-clarity-bg/75');
+          } else {
+            header.classList.remove('bg-clarity-bg/95', 'shadow-lg');
+            header.classList.add('bg-clarity-bg/75');
+          }
+        },
+        { passive: true }
+      );
+
+      // IntersectionObserver para animações suaves ao rolar
+      const revealEls = document.querySelectorAll('.reveal-on-scroll');
+      if (prefersReducedMotion()) {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      } else if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1, rootMargin: '0px 0px -24px 0px' }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+
+        // Garantia para elementos já visíveis na dobra inicial
+        setTimeout(() => {
+          revealEls.forEach((el) => {
+            if (el.getBoundingClientRect().top < window.innerHeight * 1.1) {
+              el.classList.add('is-visible');
+            }
+          });
+        }, 500);
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+    });
+  </script>
+</body>
+</html>
